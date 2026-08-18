@@ -22,7 +22,7 @@ is actually waiting on you for.
 Inkling watches the same feed, throws away the parts that don't involve you, and
 puts the rest in an inbox you can actually clear.
 
-<!-- TODO: replace with a screenshot of the inbox -->
+<img src="public/shots/inbox.webp" alt="The Inkling window: saved views on the left, the notification list in the middle, and a threaded pull request conversation on the right.">
 
 ## What it does
 
@@ -51,7 +51,13 @@ grouped by repository, author or pull request, two levels deep.
 until you say otherwise. Checking carries on and the inbox keeps filling, so
 nothing is missed — you simply aren't interrupted.
 
-<!-- TODO: replace with a screenshot of a notification and its buttons -->
+<img src="public/shots/creating-custom-views.webp" alt="The view editor: a name, an icon picker, and criteria for state, urgency, read, muted, bots, kinds and repositories.">
+
+<p align="center"><i>Build a view from any combination — nothing picked in a group means it doesn't narrow anything.</i></p>
+
+<img src="public/shots/setting-control-notifications.webp" alt="Settings: every notification kind listed with a High, Medium or Low level and an on/off switch.">
+
+<p align="center"><i>Every kind can be switched off, and the level is yours — only High can play a sound or break through a mute.</i></p>
 
 ## Requirements
 

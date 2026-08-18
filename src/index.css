@@ -112,17 +112,20 @@ footer {
 
 .shot { margin: 44px auto; }
 
-/* A labelled box rather than a stock image: better to say what is missing
-   than to show something that is not the product. */
-.placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  border: 1px dashed var(--line);
-  border-radius: 14px;
-  background: var(--paper-tint);
-  color: var(--muted);
-  font-size: 14px;
+/* No border and no shadow of our own: the screenshots are composed with their
+   own backdrop and drop shadow, and adding a second frame around that reads as
+   a picture of a picture. Corners are rounded only to soften the black edge
+   against the page. */
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* The first shot earns more room than the reading column allows. */
+.shot-wide {
+  max-width: 1080px;
 }
 
 figcaption {

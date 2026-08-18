@@ -39,6 +39,38 @@ const FEATURES = [
   },
 ]
 
+/**
+ * A screenshot with its caption.
+ *
+ * Loaded lazily and given explicit dimensions: the images are wide and the
+ * page should not reflow under the reader as each one arrives.
+ */
+function Shot({
+  src,
+  alt,
+  caption,
+  wide,
+}: {
+  src: string
+  alt: string
+  caption: string
+  wide?: boolean
+}) {
+  return (
+    <figure className={wide ? 'shot shot-wide' : 'shot'}>
+      <img
+        src={`${import.meta.env.BASE_URL}shots/${src}.webp`}
+        alt={alt}
+        width={2200}
+        height={1441}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}
+
 export function App() {
   return (
     <>
@@ -62,16 +94,12 @@ export function App() {
         <p className="req">Apple Silicon · macOS 12 or later · free</p>
       </header>
 
-      {/* Replace with a real screenshot when there is one to show. Kept as a
-          labelled placeholder rather than a stock image, so the page is honest
-          about what it is not showing yet. */}
-      <figure className="shot">
-        <div className="placeholder">Screenshot: the inbox</div>
-        <figcaption>
-          Your views on the left, the list in the middle, the whole conversation on the
-          right — threaded, with the comment you were notified about highlighted.
-        </figcaption>
-      </figure>
+      <Shot
+        src="inbox"
+        alt="The Inkling window: saved views on the left, the notification list in the middle, and a threaded pull request conversation on the right."
+        caption="Your views on the left, the list in the middle, the whole conversation on the right — threaded, with resolved review threads marked."
+        wide
+      />
 
       <section className="features">
         {FEATURES.map((f) => (
@@ -101,12 +129,17 @@ export function App() {
         </ol>
       </section>
 
-      <figure className="shot">
-        <div className="placeholder">Screenshot: a notification with its buttons</div>
-        <figcaption>
-          Open, Snooze, Mute and Done — without leaving what you were doing.
-        </figcaption>
-      </figure>
+      <Shot
+        src="creating-custom-views"
+        alt="The view editor: a name, an icon picker, and criteria for state, urgency, read, muted, bots, kinds and repositories."
+        caption="Build a view from any combination. Nothing picked in a group means it doesn’t narrow anything."
+      />
+
+      <Shot
+        src="setting-control-notifications"
+        alt="Settings: every notification kind listed with a High, Medium or Low level and an on/off switch."
+        caption="Every kind can be switched off, and the level is yours — only High can play a sound or break through a mute."
+      />
 
       <section className="band">
         <h2>Installing it</h2>
@@ -123,6 +156,12 @@ export function App() {
           You’ll only need to do this once. Notarization is coming.
         </p>
       </section>
+
+      <Shot
+        src="welcome"
+        alt="Inkling's welcome screen, explaining what it does before asking for anything."
+        caption="Setup asks for nothing until it has explained itself. Nothing is checked against GitHub until you’re done."
+      />
 
       <footer>
         <Mark size={28} />
