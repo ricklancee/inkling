@@ -47,9 +47,9 @@ done — and marking one done never disturbs another.
 threads, one repository — saved as a named view with a live count. Lists can be
 grouped by repository, author or pull request, two levels deep.
 
-**It stays out of the way.** Lives in the menubar. Closing the window doesn't
-quit it. Mute everything for an hour, until tomorrow, or until you say
-otherwise; the inbox keeps filling quietly either way.
+**Quiet when you need it.** Mute everything for an hour, until tomorrow, or
+until you say otherwise. Checking carries on and the inbox keeps filling, so
+nothing is missed — you simply aren't interrupted.
 
 <!-- TODO: replace with a screenshot of a notification and its buttons -->
 

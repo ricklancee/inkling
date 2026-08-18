@@ -34,8 +34,8 @@ const FEATURES = [
     body: 'Save any combination — unread review requests, bot threads, a single repository — as a named view in the sidebar with a live count. Group a list by repository, author or pull request, two levels deep.',
   },
   {
-    title: 'It stays out of the way',
-    body: 'Lives in the menubar. Closing the window does not quit it. Mute everything for an hour, until tomorrow, or until you say otherwise — the inbox keeps filling quietly either way.',
+    title: 'Quiet when you need it',
+    body: 'Mute everything for an hour, until tomorrow, or until you say otherwise. Checking carries on and the inbox keeps filling, so nothing is missed — you simply are not interrupted.',
   },
 ]
 
@@ -47,8 +47,8 @@ export function App() {
         <h1>Inkling</h1>
         <p className="tagline">GitHub notifications that actually need you.</p>
         <p className="sub">
-          A Mac menubar app that watches your GitHub notifications, throws away the parts
-          that don’t involve you, and puts the rest in an inbox you can actually clear.
+          A Mac app that watches your GitHub notifications, throws away the parts that
+          don’t involve you, and puts the rest in an inbox you can actually clear.
         </p>
 
         <div className="cta">
@@ -67,7 +67,10 @@ export function App() {
           about what it is not showing yet. */}
       <figure className="shot">
         <div className="placeholder">Screenshot: the inbox</div>
-        <figcaption>Three panes: your views, the list, and the conversation.</figcaption>
+        <figcaption>
+          Your views on the left, the list in the middle, the whole conversation on the
+          right — threaded, with the comment you were notified about highlighted.
+        </figcaption>
       </figure>
 
       <section className="features">
