@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Mark } from './Mark.tsx'
 
 /**
@@ -9,8 +10,47 @@ import { Mark } from './Mark.tsx'
  */
 
 const RELEASES = 'https://github.com/ricklancee/inkling/releases'
-/** Points at the newest release regardless of version. */
-const DOWNLOAD = `${RELEASES}/latest`
+/**
+ * The newest build, whatever it is.
+ *
+ * GitHub redirects `latest/download/<name>` to the current release, so this link
+ * never needs editing — which is why the DMG is built without its version in the
+ * filename. Put the version back and every release silently breaks this page.
+ */
+const DOWNLOAD = `${RELEASES}/latest/download/Inkling-arm64.dmg`
+
+/**
+ * Which version that turns out to be.
+ *
+ * Decoration only. The button above works with this hook failing, rate-limited
+ * or switched off entirely — a download link that waits on an API call is a
+ * download link that breaks when the API does.
+ */
+function useLatest(): { version: string; size: string | null } | null {
+  const [latest, setLatest] = useState<{ version: string; size: string | null } | null>(null)
+
+  useEffect(() => {
+    let live = true
+    fetch('https://api.github.com/repos/ricklancee/inkling/releases/latest')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((release) => {
+        if (!live || typeof release?.tag_name !== 'string') return
+        const dmg = (release.assets ?? []).find((a: { name?: string }) =>
+          a.name?.endsWith('.dmg'),
+        )
+        setLatest({
+          version: release.tag_name.replace(/^v/, ''),
+          size: dmg ? `${Math.round(dmg.size / 1_000_000)} MB` : null,
+        })
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [])
+
+  return latest
+}
 
 const FEATURES = [
   {
@@ -72,6 +112,8 @@ function Shot({
 }
 
 export function App() {
+  const latest = useLatest()
+
   return (
     <>
       <header className="hero">
@@ -91,7 +133,13 @@ export function App() {
             All releases
           </a>
         </div>
-        <p className="req">Apple Silicon · macOS 12 or later · free</p>
+        {/* The version joins this line rather than the button: the button must
+            not reflow under someone's cursor as the fetch lands. */}
+        <p className="req">
+          {latest ? `Version ${latest.version} · ` : ''}
+          {latest?.size ? `${latest.size} · ` : ''}
+          Apple Silicon · macOS 12 or later · free
+        </p>
       </header>
 
       <Shot
