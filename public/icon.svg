@@ -1,0 +1,50 @@
+<!--
+  Inkling app icon — one drop of ink on paper.
+
+  The name is the brief. An inkling is a slight hint, and a single drop is the
+  smallest amount of ink there is: not the firehose GitHub sends, just enough to
+  know something happened. Ink is also the cephalopod thread the name plays on,
+  without drawing an octopus.
+
+  Geometry follows the macOS app-icon grid, measured off a system icon rather
+  than guessed: a 1024 canvas with the rounded body occupying 824x824 (~82%),
+  100px of transparent margin on every side, corner radius 185.4.
+
+  The drop is the convex hull of a point and a circle — two straight tangents
+  from the tip at (512,286) to a circle at (512,620) r=190, then the major arc.
+  Constructing it that way means there is no crease where the sides meet the
+  bulb, which an eyeballed pair of Béziers gives you every time.
+
+  Tested at 16px against the light and dark variants: the blue is what makes it
+  identifiable that small. A monochrome drop survives on silhouette alone but
+  reads as water, and there are a lot of grey tiles in a Dock.
+
+  Two rendering notes, both learned the hard way:
+  - ImageMagick here has no rsvg delegate, so its internal renderer silently
+    drops `url(#…)` gradient fills — the body came out flat black and the drop
+    vanished. Render through Chromium instead; `scripts/render-icon.cjs` does.
+  - The margin has to stay genuinely transparent. QuickLook (`qlmanage -t`)
+    flattens onto white, which is what put white corners on an earlier icon.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Paper, very slightly warm at the top so the tile is not a flat swatch. -->
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfdfb"/>
+      <stop offset="1" stop-color="#e7eaf2"/>
+    </linearGradient>
+    <!-- Blue-black, the colour actual fountain-pen ink dries to. -->
+    <linearGradient id="ink" x1="0.25" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#4c72e6"/>
+      <stop offset="1" stop-color="#151e46"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#paper)"/>
+  <!-- Hairline edge: without it a near-white tile dissolves into a light
+       Finder sidebar. Inset by half a stroke so it stays inside the shape. -->
+  <rect x="100.75" y="100.75" width="822.5" height="822.5" rx="184.65"
+        fill="none" stroke="#0d1120" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <path d="M512 286 L668.3 511.9 A190 190 0 1 1 355.7 511.9 Z" fill="url(#ink)"/>
+</svg>
